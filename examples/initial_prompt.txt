@@ -1,0 +1,7 @@
+I want to build a standalone Python 3.9+ CLI tool called secret_log_redactor.py using only the standard library. It must read .log or .jsonl files line-by-line via --input, redact high-risk credentials (OpenAI sk- keys, GitHub ghp_ tokens, AWS AKIA keys, HTTP Bearer tokens, and generic password/secret/token assignments) plus optional email addresses when --redact-emails is passed, and write the sanitized stream to --output. On exit 0, it should print a single JSON summary line to stdout (status, lines_processed, redactions_applied, output). It must fail closed with exit code 1 if --input is missing/unreadable, if --output would overwrite --input, or if a non-empty line in .jsonl mode is invalid JSON.
+
+Additionally, as workspace deliverables for this run, once the contract is approved and handed off to python-pipeline-orchestrator, persist all pipeline artifacts into examples/sample-run/:
+1. Save the approved USER INPUT CONTRACT as examples/sample-run/01-input-contract.md.
+2. Save the Stage 1 generated script as examples/sample-run/02-stage1-generated.py.
+3. Save the Stage 2 audit report (including its JSON block) as examples/sample-run/03-stage2-audit-report.md.
+4. Save the Stage 3 refactored script (or copy of Stage 1 if zero Critical/High findings) as examples/sample-run/04-stage3-refactored.py
