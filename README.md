@@ -6,6 +6,10 @@
 [![Architecture](https://img.shields.io/badge/Architecture-Zero--Trust%20Multi--Agent-6366F1?style=flat-square)](#pipeline-architecture)
 [![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square)](LICENSE)
 
+<p align="center">
+  <img src="assets/logo.png" alt="opencode-python-ai-sdlc logo" width="240">
+</p>
+
 **A complete, deterministic AI-SDLC system for OpenCode that enables rapid, reliable Python 3.9+ prototyping and production development with structured Human-in-the-Loop (HITL) evaluation.**
 
 `opencode-python-ai-sdlc` bridges the speed of AI-assisted prototyping with the rigor of production software engineering. Instead of relying on fragile single-prompt generation or unbounded autonomous loops, it combines formal input contracts, zero-trust role isolation, adversarial static auditing, and surgical remediation—keeping the human engineer in control at every critical decision gate.
