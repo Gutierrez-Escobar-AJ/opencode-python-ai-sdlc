@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square)](LICENSE)
 
 <p align="center">
-  <img src="assets/logo.png" alt="opencode-python-ai-sdlc logo" width="240">
+  <img src="assets/logo.jpeg" alt="opencode-python-ai-sdlc logo" width="240">
 </p>
 
 **A complete, deterministic AI-SDLC system for OpenCode that enables rapid, reliable Python 3.9+ prototyping and production development with structured Human-in-the-Loop (HITL) evaluation.**
