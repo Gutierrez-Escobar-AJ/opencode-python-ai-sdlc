@@ -1,0 +1,115 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "context7": {
+      "type": "local",
+      "command": ["npx", "-y", "@upstash/context7-mcp@latest"],
+      "enabled": true
+    }
+  },
+  "agent": {
+    "python-contract-planner": {
+      "mode": "primary",
+      "description": "Entrevista al usuario y compila el CONTRATO DE ENTRADA DEL USUARIO.",
+      "tools": {
+        "write": false,
+        "edit": false,
+        "bash": false,
+        "context7_*": false
+      },
+      "permission": {
+        "skill": {
+          "*": "deny",
+          "python-contract-elicitation-and-triage": "allow",
+          "python-contract-compiler-and-handoff": "allow"
+        }
+      }
+    },
+    "python-pipeline-orchestrator": {
+      "mode": "subagent",
+      "description": "Orquesta el flujo Generator -> Auditor -> Refactorer desde un contrato listo.",
+      "tools": {
+        "write": true,
+        "edit": true,
+        "bash": true,
+        "context7_*": false
+      },
+      "permission": {
+        "task": {
+          "*": "deny",
+          "python-script-engineer": "allow",
+          "python-code-auditor": "allow",
+          "python-code-refactorer": "allow"
+        },
+        "skill": {
+          "*": "deny",
+          "python-pipeline-handoff-and-gates": "allow",
+          "python-pipeline-output-contract": "allow",
+          "python-pipeline-context-and-qa-gate": "allow"
+        }
+      }
+    },
+    "python-script-engineer": {
+      "mode": "subagent",
+      "description": "Genera scripts Python 3.9+ desde un contrato formal.",
+      "tools": {
+        "write": true,
+        "edit": true,
+        "bash": true,
+        "context7_*": true
+      },
+      "permission": {
+        "skill": {
+          "*": "deny",
+          "concise-token-efficient-coding": "allow",
+          "python-cli-security-hardening": "allow",
+          "python-script-scaffolding": "allow",
+          "python-contract-schema-validation": "allow",
+          "python-pytest-suite": "allow",
+          "python-resilience-observability": "allow",
+          "python-streaming-resource-control": "allow"
+        }
+      }
+    },
+    "python-code-auditor": {
+      "mode": "subagent",
+      "description": "Audita codigo Python 3.9+ y emite reporte + JSON de hallazgos.",
+      "tools": {
+        "write": false,
+        "edit": false,
+        "bash": false,
+        "context7_*": true
+      },
+      "permission": {
+        "skill": {
+          "*": "deny",
+          "python-audit-repo-triage": "allow",
+          "python-threat-security-audit": "allow",
+          "python-production-readiness-audit": "allow",
+          "python-audit-evidence-verification": "allow",
+          "python-performance-scale-audit": "allow"
+        }
+      }
+    },
+    "python-code-refactorer": {
+      "mode": "subagent",
+      "description": "Aplica remediacion quirurgica Critical/High preservando contratos.",
+      "tools": {
+        "write": true,
+        "edit": true,
+        "bash": true,
+        "context7_*": true
+      },
+      "permission": {
+        "skill": {
+          "*": "deny",
+          "python-audit-fix-triage": "allow",
+          "python-surgical-security-remediation": "allow",
+          "python-contract-preserving-patch-verification": "allow",
+          "python-regression-and-fix-testing": "allow",
+          "concise-token-efficient-coding": "allow"
+        }
+      }
+    }
+  }
+}
